@@ -79,3 +79,49 @@ footer a { color: var(--soft); }
   section { padding: 1.1rem 1.1rem 0.9rem; }
   .hero h1 { font-size: 2rem; }
 }
+
+/* Galerie */
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 1rem; }
+.gallery { width: min(72rem, 100vw); margin: 0 0 1.6rem calc(50% - min(36rem, 50vw)); position: relative; }
+.shots {
+  display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0.4rem max(1rem, calc((min(72rem, 100vw) - 46rem) / 2)) 1rem;
+  scroll-padding-inline: max(1rem, calc((min(72rem, 100vw) - 46rem) / 2));
+  scrollbar-width: none;
+}
+.shots::-webkit-scrollbar { display: none; }
+.shots:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.shots figure { flex: 0 0 13.5rem; margin: 0; scroll-snap-align: start; }
+.shots img, .pair img {
+  display: block; width: 100%; height: auto;
+  border-radius: 1.6rem; border: 1px solid var(--line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+.shots figcaption { font-size: 0.9rem; line-height: 1.4; color: var(--soft); margin-top: 0.7rem; }
+.shots figcaption strong { display: block; color: var(--text); font-size: 0.98rem; }
+.scroll-buttons { display: flex; justify-content: center; gap: 0.6rem; }
+.scroll-buttons button {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.scroll-buttons button:hover { border-color: var(--red); }
+
+/* Funktionen */
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 1.6rem; margin: 0.9rem 0 0.4rem; }
+.feature { display: grid; grid-template-columns: 2.3rem 1fr; column-gap: 0.4rem; align-items: start; }
+.feature .emoji { grid-row: span 2; font-size: 1.6rem; line-height: 1.2; }
+.feature h3 { margin: 0 0 0.15rem; }
+.feature p { margin: 0; font-size: 0.96rem; }
+
+/* Mundart */
+section.green { border-top-color: #008f45; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: center; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; padding-bottom: 0.4rem; }
+.pair img { border-radius: 1.1rem; }
+
+@media (max-width: 640px) {
+  .features, .split { grid-template-columns: 1fr; }
+  .shots figure { flex-basis: 11.5rem; }
+  .scroll-buttons { display: none; }
+}
